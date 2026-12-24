@@ -53,7 +53,7 @@ jetstart dev
 jetstart logs --follow
 
 # Make changes to your code...
-# See them update in instant on your device!
+# The app on your device updates when you save
 ```
 
 ### Building for Production

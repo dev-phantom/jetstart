@@ -6,7 +6,7 @@ description: Start the development server with hot reload
 
 # jetstart dev
 
-Start the JetStart development server with instant hot reload, QR code pairing, and optional emulator deployment. This is your primary command during active development.
+Start the JetStart development server with hot reload, QR code pairing, and optional emulator deployment. This is your primary command during active development.
 
 ## Prerequisites
 
@@ -79,7 +79,7 @@ When you run `jetstart dev`, the following happens:
 5. Start file watcher
    ├─ Watch *.kt files
    ├─ Watch resource files
-   └─ Debounce changes (instant)
+   └─ Debounce changes (300ms)
 
 6. Display connection info
    ├─ Local URL (localhost)
@@ -116,7 +116,7 @@ When you run `jetstart dev`, the following happens:
          ▼                                    ▼
 ┌──────────────────┐              ┌──────────────────┐
 │ DEX Hot Reload   │              │  Gradle Build    │
-│ (instant)      │              │  (10-30s)        │
+│ (no reinstall)   │              │  (10-30s)        │
 └────────┬─────────┘              └────────┬─────────┘
          │                                 │
          └────────────┬────────────────────┘
@@ -252,7 +252,7 @@ File Changed
 ┌─────────┐  ┌─────────┐
 │ DSL Hot │  │  Full   │
 │ Reload  │  │ Gradle  │
-│ instant  │  │  Build  │
+│         │  │  Build  │
 └─────────┘  └─────────┘
 ```
 
@@ -262,8 +262,6 @@ Files that trigger **DEX hot reload** (Kotlin → .class → DEX):
 - `MainActivity.kt`
 - `**/screens/*.kt`
 - `**/components/*.kt`
-
-**Performance:** `instant` from file save to device update
 
 **Example:**
 ```kotlin
@@ -344,12 +342,12 @@ BUILD SUCCESSFUL in 2m 44s
 
 ### Debouncing
 
-File changes are debounced by **instant** to batch multiple rapid edits:
+File changes are debounced by **300ms** to batch multiple rapid edits:
 
 ```
 File Save #1 ────┐
 File Save #2 ────┤
-File Save #3 ────┤── instant ──> Trigger Build
+File Save #3 ────┤── 300ms ──> Trigger Build
                  │
             (Waiting period)
 ```

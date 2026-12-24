@@ -1,67 +1,100 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import Layout from '@theme/Layout';
-import { useScroll, useTransform } from 'framer-motion';
-import { client } from '../services/sanity/sanityClient';
-import { Navbar } from '../components/Landing/Navbar';
-import { Hero } from '../components/Landing/Hero';
-import { ProductVisual } from '../components/Landing/ProductVisual';
-import { Stats } from '../components/Landing/Stats';
-import { FeatureSection } from '../components/Landing/FeatureSection';
-import { BlogSection, type BlogPost } from '../components/Landing/BlogSection';
-import { CTA } from '../components/Landing/CTA';
-import { Footer } from '../components/Landing/Footer';
+import Link from '@docusaurus/Link';
+import LiveHero from '../components/Home/LiveHero';
+import SaveKey from '../components/Home/SaveKey';
+import PostList from '../components/PostList';
+import { usePosts } from '../components/usePosts';
 
-export default function JetStartLanding() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const bgY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+const SETUP = [
+  ['npm install -g @jetstart/cli', 'Works next to any editor. You don’t need Android Studio.'],
+  ['jetstart create my-app', 'A Kotlin and Compose project, ready to run.'],
+  ['jetstart dev', 'Shows a QR code. Scan it with the JetStart app on your phone.'],
+];
 
-  useEffect(() => {
-    client.fetch(`*[_type=="post"]|order(publishedAt desc)[0...3]{
-      title,"slug":slug.current,publishedAt,mainImage,author->{name},categories[]->{title}
-    }`).then(setPosts).catch(console.error);
+const CHANGES: [string, boolean][] = [
+  ['A composable, a function or any other Kotlin code', true],
+  ['Text, colours, sizes and layout written in Compose', true],
+  ['A new import from a library you already use', true],
+  ['An XML file, such as strings.xml', false],
+  ['build.gradle, or a new dependency', false],
+];
 
-    // Toggle landing-page-active class on html element
-    document.documentElement.classList.add('landing-page-active');
-    return () => document.documentElement.classList.remove('landing-page-active');
-  }, []);
+function Command({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      className="cmd"
+      aria-label={`Copy ${text}`}
+      onClick={() =>
+        navigator.clipboard?.writeText(text).then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1400);
+        })
+      }
+    >
+      <code>{text}</code>
+      <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
+    </button>
+  );
+}
+
+export default function Home() {
+  const posts = usePosts().slice(0, 3);
 
   return (
-    <Layout noFooter={true} wrapperClassName="landing-page" title="JetStart — Build Android Apps at the Speed of Thought" description="Hot reload for Jetpack Compose, wirelessly to your device. Live updates, no more waiting for Gradle.">
-      <div style={{ background: '#0A0A0A', color: '#fff', fontFamily: "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif", overflowX: 'hidden', position: 'relative' }}>
+    <Layout wrapperClassName="home" title="Hot reload for Jetpack Compose" description="Save a Kotlin file and the app changes on your phone while it's still running. Works over Wi-Fi, with any editor.">
+      <LiveHero />
+      <main>
+        <SaveKey />
 
-        <style>{`
-          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-          * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-          code, pre, .mono { font-family: ui-monospace, 'JetBrains Mono', 'Fira Code', monospace !important; }
-          a { text-decoration: none; color: inherit; }
-          ::selection { background: rgba(37,255,121,0.25); }
-          html { background: #0A0A0A; }
-          .navbar { display: none !important; }
-          .footer { display: none !important; }
-          @media(max-width:768px){
-            .feature-grid{grid-template-columns:1fr!important;gap:40px!important}
-            .targets-grid{grid-template-columns:1fr!important}
-            .blog-grid{grid-template-columns:1fr!important}
-          }
-          @media(max-width:900px){
-            .feature-grid{grid-template-columns:1fr!important;gap:48px!important}
-            .targets-grid{grid-template-columns:1fr 1fr!important}
-            .blog-grid{grid-template-columns:1fr 1fr!important}
-          }
-        `}</style>
+        <section className="wrap two">
+          <div>
+            <h2>Set it up</h2>
+            <p>Your phone and computer need to be on the same Wi-Fi, or on a hotspot.</p>
+            <Link className="more" to="/docs/getting-started/quick-start">Get the Android app</Link>
+          </div>
+          <ul className="setup">
+            {SETUP.map(([cmd, what]) => (
+              <li key={cmd}>
+                <Command text={cmd} />
+                <p>{what}</p>
+              </li>
+            ))}
+            <li>
+              <p>
+                No phone to hand? Add <code>--emulator</code> or <code>--web</code> to the last one.
+              </p>
+            </li>
+          </ul>
+        </section>
 
-        <Navbar />
-        <Hero bgY={bgY} heroRef={heroRef} />
-        <ProductVisual />
-        <Stats />
-        <FeatureSection />
-        <BlogSection posts={posts} />
-        <CTA />
-        <Footer />
+        <section className="wrap two">
+          <div>
+            <h2>What reloads, and what rebuilds</h2>
+            <p>JetStart compiles only the Kotlin file you changed. Some changes still need Gradle, so it runs a full build and installs the app again.</p>
+            <Link className="more" to="/docs/guides/hot-reload-explained">How hot reload works</Link>
+          </div>
+          <table className="changes">
+            <thead>
+              <tr><th scope="col">You change</th><th scope="col">JetStart</th></tr>
+            </thead>
+            <tbody>
+              {CHANGES.map(([what, hot]) => (
+                <tr key={what} className={hot ? 'hot' : ''}>
+                  <td>{what}</td>
+                  <td>{hot ? 'Reloads' : 'Rebuilds'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
 
-      </div>
+        <section className="wrap">
+          <h2>From the blog</h2>
+          <PostList posts={posts} />
+        </section>
+      </main>
     </Layout>
   );
 }

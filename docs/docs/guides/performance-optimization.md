@@ -6,7 +6,7 @@ description: Optimize JetStart development workflow and app performance
 
 # Performance Optimization
 
-Comprehensive guide to optimizing every aspect of JetStart development - from \<50ms hot reload to production app performance and developer experience improvements.
+Comprehensive guide to optimizing every aspect of JetStart development - from hot reload to production app performance and developer experience improvements.
 
 ## Optimization Areas
 
@@ -14,7 +14,6 @@ Comprehensive guide to optimizing every aspect of JetStart development - from \<
 ┌────────────────────────────────────────┐
 │         Performance Targets            │
 ├────────────────────────────────────────┤
-│ Hot Reload:        instant             │
 │ Build Time:        <20s               │
 │ Connection:        <2s                │
 │ App Launch:        <1s                │
@@ -26,7 +25,7 @@ Comprehensive guide to optimizing every aspect of JetStart development - from \<
 
 ### Maximize Hot Reload Usage
 
-**Goal:** \instant updates instead of 20s Gradle builds
+**Goal:** hot reloads instead of full Gradle builds
 
 **Strategy:** Keep UI and logic separate
 
@@ -49,10 +48,7 @@ my-app/src/main/java/
 └── MainActivity.kt          ← UI + logic mixed (always Gradle build)
 ```
 
-**Impact:**
-- Before: 20s per change (full Gradle build)
-- After: 87ms per change (hot reload)
-- **230x faster iteration**
+**Impact:** a change to a UI file reloads the running app. In the slow structure the same change runs a full Gradle build.
 
 ### File Organization Best Practices
 
@@ -97,7 +93,7 @@ jetstart logs --source core
 
 # Hot reload (fast):
 🔥 Hot reload starting for: MainActivity.kt
-UI hot reload sent in instant ⚡
+UI hot reload sent
 
 # Gradle build (slow):
 📦 Non-UI changes detected, triggering full Gradle build
@@ -106,7 +102,7 @@ Build completed in 18,432ms
 
 **Metrics to track:**
 - Hot reload percentage (target: >80%)
-- Average hot reload time (target: \instant)
+- Average hot reload time
 - Gradle build frequency (minimize)
 
 ## Build Performance
@@ -195,12 +191,7 @@ kotlin.incremental.js=true
 
 **Use WiFi hotspot for lowest latency:**
 
-| Connection Type | Latency | Recommended |
-|----------------|---------|-------------|
-| Shared WiFi | 10-50ms | Good |
-| WiFi Hotspot | 2-10ms | **Best** |
-| Ethernet + WiFi | 10-30ms | Good |
-| Cellular | 50-200ms | Avoid |
+A hotspot connects your phone straight to your computer, so nothing else on the network gets in the way. Mobile data does not work, because both devices must be on the same network.
 
 **Setup hotspot:**
 
@@ -215,11 +206,6 @@ kotlin.incremental.js=true
 **Linux:**
 1. Network Manager → Create Hotspot
 2. Connect phone
-
-**Impact:**
-- Before: 50ms network latency
-- After: 5ms network latency
-- **10x faster connection**
 
 ### QR Code Optimization
 
@@ -451,8 +437,8 @@ Terminal 3: git commands, file operations
 | Storage | Gradle Build | Impact |
 |---------|--------------|--------|
 | HDD | 40-60s | Slow |
-| SATA SSD | 15-20s | **3x faster** |
-| NVMe SSD | 10-15s | **4x faster** |
+| SATA SSD | 15-20s | Faster |
+| NVMe SSD | 10-15s | Fastest |
 
 **Recommendation:** Store Android SDK and projects on SSD
 
@@ -540,15 +526,6 @@ jetstart logs --source core --level debug
 # - Build completion time
 ```
 
-**Example metrics:**
-```
-[CORE] [FileWatcher] Change detected in 12ms
-[CORE] [HotReload] kotlinc compiled in 48ms
-[CORE] [HotReload] d8 DEX generated in 15ms
-[CORE] [WebSocket] core:dex-reload sent in 3ms
-Total: 78ms (well instantly target)
-```
-
 ## Optimization Checklist
 
 **Development workflow:**
@@ -577,34 +554,6 @@ Total: 78ms (well instantly target)
 - [ ] SSD for Android SDK and projects
 - [ ] Hardware virtualization enabled (HAXM/WHPX/KVM)
 - [ ] Allocate 2-4GB RAM to emulator
-
-## Benchmarks
-
-### Hot Reload Performance
-
-| Scenario | Time | Target | Status |
-|----------|------|--------|--------|
-| Hot reload (simple change) | 65ms | \instant | ✓ |
-| Hot reload (complex change) | 95ms | \instant | ✓ |
-| Gradle build (small change) | 12s | \<20s | ✓ |
-| Gradle build (full rebuild) | 25s | \<30s | ✓ |
-
-### Network Performance
-
-| Connection | QR Scan | WebSocket | APK Download |
-|------------|---------|-----------|--------------|
-| WiFi Hotspot | 1.2s | 3ms | 800ms (5MB) |
-| Shared WiFi | 2.1s | 12ms | 1.2s (5MB) |
-| Ethernet + WiFi | 1.8s | 8ms | 1.0s (5MB) |
-
-### Build Performance
-
-| Hardware | Gradle Clean Build | Incremental Build |
-|----------|-------------------|-------------------|
-| i5 + HDD | 45s | 15s |
-| i5 + SSD | 22s | 7s |
-| i7 + NVMe | 15s | 4s |
-| i9 + NVMe | 12s | 3s |
 
 ## Best Practices Summary
 

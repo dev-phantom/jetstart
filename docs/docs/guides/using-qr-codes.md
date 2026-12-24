@@ -1,12 +1,12 @@
 ---
 sidebar_position: 3
 title: Using QR Codes
-description: Master QR code pairing for instant device connection
+description: Master QR code pairing for connecting a device
 ---
 
 # Using QR Codes
 
-Master JetStart's QR code pairing system for instant, secure device connection. Learn the format, best practices, and troubleshooting tips.
+Master JetStart's QR code pairing system for secure device connection. Learn the format, best practices, and troubleshooting tips.
 
 ## Why QR Codes?
 
@@ -16,7 +16,7 @@ Master JetStart's QR code pairing system for instant, secure device connection. 
 - Remembering port numbers (unreliable)
 
 **QR code benefits:**
-- ✅ **Instant connection** (2 seconds vs 30 seconds)
+- ✅ **Instant connection** 
 - ✅ **Zero typos** (camera reads data)
 - ✅ **Automatic pairing** (all credentials in one scan)
 - ✅ **Session security** (tokens embedded)

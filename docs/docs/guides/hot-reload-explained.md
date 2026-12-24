@@ -6,13 +6,13 @@ description: Deep dive into JetStart's Kotlin-to-DEX hot reload pipeline
 
 # Hot Reload Explained
 
-Understanding exactly how JetStart achieves Live live updates on real Android devices — and why it is fundamentally different from Gradle-based workflows.
+Understanding exactly how JetStart updates a running app on a real Android device — and why it is fundamentally different from Gradle-based workflows.
 
 ## The Core Idea
 
 Traditional Android development compiles your entire project, packages it into an APK, installs that APK through the package manager, and restarts the app. That process takes 30 – 60 seconds even for a one-line change.
 
-JetStart's hot reload compiles **only the changed file**, converts the result to DEX bytecode, and loads it directly into the already-running Android process. The app never stops. The Activity never restarts. You see the result in instantly.
+JetStart's hot reload compiles **only the changed file**, converts the result to DEX bytecode, and loads it directly into the already-running Android process. The app never stops. The Activity never restarts. Anything in a `ViewModel` or a database is kept, while values held by `remember` start again.
 
 ## The Real Pipeline
 
@@ -50,7 +50,7 @@ You save MainActivity.kt
    Jetpack Compose triggers recomposition with the updated code
         │
         ▼
-   UI updated on device — typically 62–135ms from file save
+   UI updated on device, app still running
 ```
 
 ## Two Reload Paths
@@ -95,9 +95,9 @@ For changes the hot reload pipeline cannot handle:
 
 | Trigger | Why it needs a full build |
 |---|---|
-| Resource file changed (`.xml`, drawable) | Not Kotlin bytecode — must be processed by AAPT |
+| Resource file changed (`.xml`) | Not Kotlin bytecode — must be processed by AAPT |
 | `build.gradle` changed | Dependency graph may have changed |
-| New `import` statement | May reference a class not in the cached classpath |
+| `import` from a library that isn't in your build yet | The class isn't in the classpath, so the file doesn't compile |
 | Compilation error | `kotlinc` failed — nothing to load |
 
 Full builds produce an APK that the client downloads and installs. This is the only path that requires reinstallation.
@@ -143,19 +143,11 @@ Ignored paths: `node_modules`, `build`, `.gradle`, `.git`, `dist`.
 
 The 300ms debounce batches rapid saves (e.g. auto-format on save) into a single build trigger. A single manual save typically fires well before the debounce window expires.
 
-## Timing Breakdown
+## How Long It Takes
 
-| Step | Typical time |
-|---|---|
-| File save → chokidar event | 5 – 15 ms |
-| `kotlinc` compilation (1 file) | 30 – 60 ms |
-| `$Override` class generation | 5 – 15 ms |
-| `d8` DEX conversion | 10 – 20 ms |
-| WebSocket broadcast (LAN) | 2 – 5 ms |
-| Android ClassLoader + recomposition | 10 – 20 ms |
-| **End-to-end** | **62 – 135 ms** |
+The slowest step is almost always `kotlinc`, because it starts a JVM process. The time depends on your computer and the size of the file. Later reloads in the same session reuse the cached classpath.
 
-The slowest step is almost always `kotlinc` — it starts a JVM process. Subsequent reloads in the same session reuse the cached classpath, keeping compilation fast.
+JetStart prints the compile and DEX times after every reload, so you can see what your own setup does.
 
 ## What Hot Reload Supports
 

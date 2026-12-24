@@ -9,7 +9,7 @@ description: Frequently asked questions about JetStart
 
 ### What is JetStart?
 
-JetStart is a development tool that brings instant hot reload to Android Jetpack Compose. It compiles changed Kotlin files to DEX bytecode and pushes the patch to a running Android app over WebSocket — no rebuild, no reinstall. Changes appear on your device in instantly.
+JetStart is a development tool that brings hot reload to Android Jetpack Compose. It compiles changed Kotlin files to DEX bytecode and pushes the patch to a running Android app over WebSocket — no rebuild, no reinstall. The app on your device updates while it is running.
 
 ### Does JetStart replace Android Studio?
 
