@@ -5,7 +5,7 @@ description: JetStart mobile client app for Android devices
 
 # Client
 
-The JetStart Client is the Android mobile application that connects to your development server wirelessly. It enables instant hot reload, QR code pairing, and automatic APK installation on your Android device.
+The JetStart Client is the Android mobile application that connects to your development server wirelessly. It enables hot reload, QR code pairing, and automatic APK installation on your Android device.
 
 ## Overview
 
@@ -14,7 +14,7 @@ The JetStart Client is a Jetpack Compose Android app that serves as the bridge b
 - 📷 **QR Code Scanning** - Instantly pair with your dev server by scanning a QR code
 - 🔌 **WebSocket Connection** - Real-time communication for hot reload updates
 - 📦 **Automatic APK Installation** - Downloads and installs your app builds automatically
-- 🔥 **Hot Reload Support** - Receives `core:dex-reload` DEX patches and loads them via a custom ClassLoader in instantly
+- 🔥 **Hot Reload Support** - Receives `core:dex-reload` DEX patches and loads them via a custom ClassLoader
 - 📊 **Real-time Logs** - View application logs and build status
 - 📱 **Connection Management** - Monitor connection status and project information
 

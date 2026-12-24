@@ -363,7 +363,7 @@ jetstart logs --source core | grep -i "reload"
 **What to look for:**
 ```
 INFO [core] [HotReload] Hot reload starting for: NotesScreen.kt
-INFO [core] [HotReload] Hot reload complete in 84ms
+INFO [core] [HotReload] Hot reload complete
 ```
 
 ### Track Client Connection

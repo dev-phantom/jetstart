@@ -6,7 +6,7 @@ description: Master Android emulator workflows for JetStart development
 
 # Working with Emulators
 
-Complete guide to using Android emulators with JetStart - from creation to automated deployment and optimization for blazing-fast development.
+Complete guide to using Android emulators with JetStart - from creation to automated deployment and optimization for development.
 
 ## Why Use Emulators?
 
@@ -244,7 +244,7 @@ cd my-app
 jetstart dev --emulator
 
 # Leave emulator running
-# Edit code → Instant hot reload
+# Edit code → Hot reload
 # No manual deployment needed
 ```
 
@@ -549,7 +549,7 @@ adb pull /sdcard/demo.mp4
 | **Setup time** | 5 min (one-time) | Instant (if you have one) |
 | **Deployment** | Automatic | QR code scan |
 | **Boot time** | 2-10 seconds | N/A (always on) |
-| **Hot reload speed** | Same (\instant) | Same (\instant) |
+| **Hot reload speed** | Same | Same |
 | **Hardware sensors** | Simulated | Real |
 | **Performance** | 70-90% native | 100% native |
 | **Screen sizes** | Any | Fixed |

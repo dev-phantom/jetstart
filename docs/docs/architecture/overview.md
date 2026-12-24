@@ -5,7 +5,7 @@ description: High-level architecture of the JetStart system
 
 # Architecture Overview
 
-JetStart is a modular monorepo of TypeScript and Kotlin packages that work together to deliver instant hot reload for Android Jetpack Compose.
+JetStart is a modular monorepo of TypeScript and Kotlin packages that work together to deliver hot reload for Android Jetpack Compose.
 
 ## System Architecture
 
@@ -116,7 +116,7 @@ sequenceDiagram
     Core->>Client: core:dex-reload {dexBase64, classNames}
     Client->>Client: ClassLoader loads DEX
     Client->>Client: Compose recomposition
-    Note over Client: UI updated in instantly
+    Note over Client: UI updated, app still running
 ```
 
 ## Communication Protocols
@@ -170,7 +170,6 @@ See [WebSocket Protocol](./websocket-protocol.md) for the complete specification
 
 | Operation | Typical time |
 |---|---|
-| Hot reload (Kotlin → DEX → device) | 62 – 135 ms |
 | Initial Gradle debug build (incremental) | 10 – 30 s |
 | Initial Gradle debug build (clean) | 30 – 60 s |
 | APK download over local Wi-Fi | 500 ms – 2 s |

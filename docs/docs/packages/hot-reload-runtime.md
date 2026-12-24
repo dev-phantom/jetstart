@@ -61,7 +61,7 @@ key(reloadVersion) {
 
 ## Performance
 
-The runtime is optimized for speed, typically applying updates and triggering recomposition in under 20ms once the DEX payload is received.
+The runtime applies an update and triggers recomposition as soon as it receives the DEX payload.
 
 ## Related Documentation
 

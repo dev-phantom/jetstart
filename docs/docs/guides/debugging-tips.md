@@ -30,7 +30,7 @@ Issue Detected
          │
          ▼
 ┌─────────────────┐
-│ Verify Hot      │ ← instant update
+│ Verify Hot      │ ← app updates
 │ Reload Works    │
 └─────────────────┘
 ```
@@ -101,7 +101,7 @@ jetstart logs --source build --lines 50
 
 **Symptoms:**
 - Save file, no update appears
-- Or full Gradle build triggers (20s) instead of hot reload (\instant)
+- Or full Gradle build triggers instead of hot reload
 
 **Diagnosis:**
 ```bash
@@ -587,7 +587,7 @@ Hot reload not working - always triggers full build
 12:34:56 INFO [CORE] 📦 Non-UI changes detected, triggering full Gradle build
 ```
 
-**Expected:** Hot reload (instant)
+**Expected:** Hot reload
 **Actual:** Full Gradle build (20s)
 ```
 

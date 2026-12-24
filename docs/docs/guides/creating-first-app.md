@@ -431,7 +431,7 @@ Text(
 )
 ```
 
-**Save the file** → Changes appear in \instant! 🚀
+**Save the file** → the change appears in the running app
 
 ### Watch the Logs
 
@@ -446,7 +446,7 @@ You'll see:
 12:34:56 INFO [CORE] [FileWatcher] Change detected: MainActivity.kt
 12:34:56 DEBUG [CORE] [HotReload] Hot reload starting for: MainActivity.kt
 12:34:56 INFO [CLIENT] [UI] Applying hot reload update
-12:34:56 DEBUG [CLIENT] [Renderer] UI updated in 87ms
+12:34:56 DEBUG [CLIENT] [Renderer] UI updated
 ```
 
 ### Add New Components

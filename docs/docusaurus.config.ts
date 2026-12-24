@@ -3,8 +3,8 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'JetStart | Instant Hot Reload for Android & Jetpack Compose',
-  tagline: 'The fastest way to develop Android apps with sub-100ms hot reload in any emulator.',
+  title: 'JetStart',
+  tagline: 'Hot reload for Jetpack Compose, on your own phone.',
   favicon: 'img/logos/logo.png',
 
   // Set the production url of your site here
@@ -55,13 +55,23 @@ const config: Config = {
           showLastUpdateTime: true,
           showLastUpdateAuthor: true,
         },
-        blog: false, // Disable the static blog plugin
+        blog: {
+          // Posts live in docs/blog. Posts written in Sanity are listed next to them.
+          routeBasePath: 'blogs',
+          blogListComponent: '@site/src/components/BlogList.tsx',
+          blogPostComponent: '@site/src/components/LocalPost.tsx',
+          blogSidebarCount: 0,
+          archiveBasePath: null,
+          onUntruncatedBlogPosts: 'ignore',
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
       } satisfies Preset.Options,
     ],
   ],
+
+  clientModules: ['./src/refreshStalePage.ts'],
 
   plugins: [
     async function myPlugin(context, options) {
@@ -98,6 +108,7 @@ const config: Config = {
 
   themeConfig: {
     image: 'img/socials/jetstart-social-card.png',
+    mermaid: {theme: {light: 'neutral', dark: 'dark'}},
     navbar: {
       title: 'JetStart',
       logo: {
@@ -117,10 +128,11 @@ const config: Config = {
           label: 'GitHub',
           position: 'right',
         },
+        {to: '/docs/getting-started/quick-start', label: 'Get started', position: 'right', className: 'nav-start'},
       ],
     },
     footer: {
-      style: 'dark',
+      style: 'light',
       links: [
         {
           title: 'Docs',
@@ -153,10 +165,10 @@ const config: Config = {
           ],
         },
         {
-          title: 'Socials',
+          title: 'Follow',
           items: [
             {
-              label: 'X (Twitter)',
+              label: 'X',
               href: 'https://x.com/jetstart_kt',
             },
             {
@@ -195,14 +207,14 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} JetStart. Built with Docusaurus.`,
+      copyright: `© ${new Date().getFullYear()} JetStart, MIT licence`,
     },
     prism: {
-      theme: prismThemes.vsDark,
+      theme: prismThemes.github,
       additionalLanguages: ['kotlin', 'bash', 'typescript', 'json', 'gradle'],
     },
     colorMode: {
-      defaultMode: 'dark',
+      defaultMode: 'light',
       disableSwitch: true,
       respectPrefersColorScheme: false,
     },

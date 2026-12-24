@@ -1,6 +1,6 @@
 ---
 title: Hot Reload System
-description: How JetStart achieves Live live updates on real Android devices
+description: How JetStart updates a running app on a real Android device
 ---
 
 # Hot Reload System
@@ -22,7 +22,7 @@ graph TD
     I -->|Custom ClassLoader| J[New classes loaded live]
 ```
 
-The entire pipeline — from file save to classes running on the device — completes in instantly on a local network.
+The app keeps running through every one of these steps.
 
 ## Pipeline Stages
 
@@ -117,24 +117,16 @@ The DSL does **not** drive hot reload on Android devices. Real Android hot reloa
 
 When hot reload is not viable, `GradleExecutor` runs a full `assembleDebug` build:
 
-- Resource file changes (`.xml`, drawables, strings)
+- Resource file changes (`.xml`, such as strings and vector drawables)
 - `build.gradle` / `settings.gradle` changes
-- New imports or dependency additions
+- New dependencies
 - Any `.kt` file that fails `kotlinc` compilation
 
 The build uses system Gradle if available (faster), otherwise falls back to the project `gradlew` wrapper. On success, `core:build-complete` is broadcast with the APK download URL.
 
 ## Timing
 
-| Step | Typical Duration |
-|---|---|
-| Change detection (chokidar) | 5 – 15 ms |
-| kotlinc compilation (single file) | 30 – 60 ms |
-| Override class generation | 5 – 15 ms |
-| d8 DEX conversion | 10 – 20 ms |
-| WebSocket transmission (LAN) | 2 – 5 ms |
-| Android ClassLoader + recomposition | 10 – 20 ms |
-| **Total** | **62 – 135 ms** |
+How long a reload takes depends mostly on `kotlinc`, which starts a JVM process, so it varies with your computer and the size of the file. JetStart prints the compile and DEX times after every reload.
 
 ## Environment Requirements
 

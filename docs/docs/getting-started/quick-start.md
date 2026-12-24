@@ -259,16 +259,16 @@ Text(
 
 3. Save the file
 
-4. **Watch your device update in instantly!** ⚡
+4. **Watch your device update**
 
 
-The text on your connected device or web emulator will change instantly - no rebuild, no reinstall!
+The text on your connected device or web emulator will change without a rebuild or a reinstall.
 
 ## Understanding Hot Reload
 
 JetStart uses a two-tier hot reload system:
 
-### Tier 1: DEX Hot Reload (Fast - instantly)
+### Tier 1: DEX Hot Reload (fast)
 
 Any `.kt` file change that compiles in isolation triggers DEX hot reload:
 - ✅ `@Composable` function body changes
@@ -301,8 +301,8 @@ This shows real-time logs from your connected devices:
 ```bash
 [INFO] [CLIENT] Connection established
 [INFO] [CORE] Client connected: device-abc123
-[INFO] [BUILD] Hot reload: kotlinc + d8 completed in 84ms
-[INFO] [CLIENT] UI updated in 87ms
+[INFO] [BUILD] Hot reload: kotlinc + d8 completed
+[INFO] [CLIENT] UI updated
 ```
 
 ### Filter Logs

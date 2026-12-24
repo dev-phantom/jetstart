@@ -5,6 +5,8 @@ import { useParams } from 'react-router-dom';
 import { client } from '../services/sanity/sanityClient';
 import { urlFor } from '../services/sanity/imageUrl';
 import { PortableText } from '@portabletext/react';
+import Link from '@docusaurus/Link';
+import { longDate } from './PostList';
 
 export default function BlogPost() {
   const { slug: paramSlug } = useParams<{ slug: string }>();
@@ -53,8 +55,8 @@ export default function BlogPost() {
           <div className="text--center margin-vert--md">
             <img
               src={urlFor(value)}
-              alt={value.alt || 'Blog Image'}
-              style={{ maxWidth: '100%', borderRadius: '8px' }}
+              alt={value.alt || ''}
+              style={{ maxWidth: '100%', borderRadius: '16px' }}
             />
           </div>
         );
@@ -63,54 +65,30 @@ export default function BlogPost() {
   };
 
   return (
-    <Layout title={post?.title || 'Loading...'} description="JetStart Blog">
-      <div className="container margin-vert--xl">
+    <Layout title={post?.title || 'Blog'} description={post ? `${post.title}, from the JetStart blog` : 'JetStart blog'}>
+      <main className="wrap article">
         {isLoading ? (
-          <div className="text--center padding--xl">
-            <div className="loading-spinner">Loading...</div>
-          </div>
+          <p>Loading</p>
         ) : error ? (
-          <div className="text--center padding--xl">
+          <>
             <h1>{error}</h1>
-             <a href="/blogs" className="button button--primary">Back to Blog</a>
-          </div>
+            <Link className="more" to="/blogs">All posts</Link>
+          </>
         ) : (
-          <div className="row justify-center">
-            <div className="col col--8">
-              <header className="margin-bottom--lg">
-                {post.mainImage && (
-                    <img 
-                        src={urlFor(post.mainImage)} 
-                        alt={post.title} 
-                        style={{
-                            borderRadius: '16px',
-                            marginBottom: '2rem',
-                            width: '100%',
-                            maxHeight: '400px',
-                            objectFit: 'cover'
-                        }}
-                    />
-                )}
-                <h1>{post.title}</h1>
-                <div className="text--secondary margin-top--sm">
-                  {new Date(post.publishedAt).toLocaleDateString()}
-                  {post.author && ` • ${post.author.name}`}
-                </div>
-              </header>
-
-              <article className="markdown" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                <PortableText value={post.body} components={components} />
-              </article>
-              
-              <hr className="margin-vert--xl" />
-              
-              <div className="text--center">
-                  <a href="/blogs" className="button button--secondary">← Back to All Posts</a>
-              </div>
-            </div>
-          </div>
+          <>
+            <h1>{post.title}</h1>
+            <p className="byline">
+              {longDate(post.publishedAt)}
+              {post.author && `, ${post.author.name}`}
+            </p>
+            {post.mainImage && <img className="cover" src={urlFor(post.mainImage)} alt="" />}
+            <article className="markdown">
+              <PortableText value={post.body} components={components} />
+            </article>
+            <Link className="more" to="/blogs">All posts</Link>
+          </>
         )}
-      </div>
+      </main>
     </Layout>
   );
 }
